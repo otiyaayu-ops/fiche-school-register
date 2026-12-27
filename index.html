@@ -1,694 +1,863 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>For Loop ICT Solutions</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        scroll-behavior: smooth;
-      }
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Secondary School - የተማሪዎች መመዝገቢያ</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%230b0f0c' stroke='%231db954' stroke-width='6'/%3E%3Cpath d='M60 18 L94 34 L88 76 C84 92 72 102 60 106 C48 102 36 92 32 76 L26 34 Z' fill='%23121814' stroke='%231db954' stroke-width='4'/%3E%3Cpath d='M40 68 C48 64 56 66 60 72 C64 66 72 64 80 68 L80 48 C72 44 64 46 60 52 C56 46 48 44 40 48 Z' fill='%231db954'/%3E%3Cpath d='M60 32 L78 40 L60 46 L42 40 Z' fill='%23ffffff'/%3E%3Ctext x='60' y='94' text-anchor='middle' fill='%23ffffff' font-size='18' font-weight='bold' font-family='Arial'%3EFSS%3C/text%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg-dark: #0b0f0c;
+      --bg-card: #121814;
+      --accent: #1db954;
+      --accent-hover: #179c45;
+      --text-main: #ffffff;
+      --text-muted: #b8c4bc;
+      --border: #223027;
+      --danger: #e5484d;
+      --edit: #f5a623;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left h1 {
+      color: var(--accent);
+      font-size: 1.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .header-left p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(29, 185, 84, 0.08);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .school-logo {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .school-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
+
+    .school-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+
+    .btn-clear-all {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-clear-all:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--bg-dark);
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .btn-cancel:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .demo-photo-box {
+      margin-top: 1.35rem;
+      padding: 1rem;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      background: rgba(29, 185, 84, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-photo-info h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .demo-photo-info p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .demo-photo-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .photo-preview-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .photo-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-placeholder {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0.35rem;
+    }
+
+    #status-msg {
+      margin-top: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+      min-height: 1.4rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-box select {
+      width: 180px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      min-width: 640px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--accent);
+      background: rgba(29, 185, 84, 0.08);
+    }
+
+    .student-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .edit-btn {
+      background: transparent;
+      color: var(--edit);
+      border: 1px solid var(--edit);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .edit-btn:hover {
+      background: var(--edit);
+      color: var(--bg-dark);
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .delete-btn:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* የስልክ እና ትናንሽ ስክሪኖች ማስተካከያ CSS */
+    @media (max-width: 720px) {
       body {
-        background-color: #0b0b0b;
-        color: #ffffff;
-        line-height: 1.6;
-        overflow-x: hidden;
+        padding: 1rem 0.65rem;
       }
 
-      /* 1. Sticky Header */
       header {
-        position: sticky;
-        top: 0;
-        background-color: rgba(11, 11, 11, 0.92);
-        backdrop-filter: blur(12px);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.2rem 2rem;
-        border-bottom: 1px solid #1a1a1a;
-        z-index: 1000;
-      }
-
-      .logo-box {
-        border: 2px solid #ffffff;
-        padding: 6px 14px;
-        border-radius: 8px;
-        font-size: 1.3rem;
-        font-weight: bold;
-        letter-spacing: 1px;
-      }
-
-      .menu-icon {
-        cursor: pointer;
-        display: flex;
         flex-direction: column;
-        gap: 6px;
-      }
-
-      .menu-icon span {
-        display: block;
-        width: 26px;
-        height: 2px;
-        background-color: #ffffff;
-      }
-
-      /* ሜኑ ሲነካ የሚከፈት ሳጥን */
-      .mobile-nav {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background-color: #121212;
-        border-bottom: 1px solid #262626;
-        display: none;
-        flex-direction: column;
-        padding: 1rem 2rem;
-        z-index: 999;
-      }
-
-      .mobile-nav.active {
-        display: flex;
-      }
-
-      .mobile-nav a {
-        color: #ffffff;
-        text-decoration: none;
-        padding: 0.9rem 0;
-        border-bottom: 1px solid #1f1f1f;
-        font-size: 1.1rem;
-      }
-
-      .mobile-nav a:last-child {
-        border-bottom: none;
-      }
-
-      .container {
-        max-width: 750px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
-
-      /* 2. Hero Section */
-      .hero {
         text-align: center;
-        padding: 5rem 0 3rem;
+        padding: 1.2rem 1rem;
       }
 
-      .hero h1 {
-        font-size: clamp(2.4rem, 6vw, 4rem);
-        font-weight: 800;
-        line-height: 1.15;
-        margin-bottom: 1.5rem;
+      .header-left h1 {
+        font-size: 1.5rem;
       }
 
-      .hero p {
-        color: #b0b0b0;
-        font-size: 1.1rem;
-        margin-bottom: 3rem;
-      }
-
-      .card-menu {
-        border: 1px solid #262626;
-        border-radius: 16px;
-        background-color: #121212;
-        overflow: hidden;
-        text-align: left;
-      }
-
-      .menu-item {
-        padding: 1.25rem 1.8rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        font-size: 1.15rem;
-        color: #ffffff;
-        border-bottom: 1px solid #1f1f1f;
-        text-decoration: none;
-        transition: background 0.3s;
-      }
-
-      .menu-item:last-child {
-        border-bottom: none;
-      }
-      .menu-item:hover {
-        background-color: #1c1c1c;
-      }
-
-      /* 3. Photo Gallery Section */
-      .gallery {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        margin: 3rem 0;
-      }
-
-      .gallery img {
-        width: 100%;
-        height: 350px;
-        object-fit: cover;
-        border-radius: 20px;
-        border: 1px solid #222;
-      }
-
-      /* 4. What We Do Section */
-      .what-we-do {
-        text-align: center;
-        padding: 4rem 0;
-      }
-
-      .what-we-do h2 {
-        font-size: 2.3rem;
-        margin-bottom: 1.2rem;
-      }
-
-      .what-we-do p {
-        color: #b0b0b0;
-        font-size: 1.05rem;
-        line-height: 1.8;
-      }
-
-      /* 5. Stacking Service Cards */
-      .stack-wrapper {
-        position: relative;
-        padding: 2rem 0;
-      }
-
-      .stack-card {
-        position: sticky;
-        top: 90px;
-        background-color: #141414;
-        border: 1px solid #2a2a2a;
-        border-radius: 24px;
-        padding: 2.2rem;
-        margin-bottom: 2rem;
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
-      }
-
-      .stack-card h3 {
-        font-size: 1.8rem;
-        margin-bottom: 1rem;
-      }
-
-      .stack-card p {
-        color: #b0b0b0;
-        margin-bottom: 1.5rem;
-      }
-
-      .btn-dark {
-        display: inline-block;
-        background-color: #0b0b0b;
-        color: #ffffff;
-        padding: 0.8rem 1.5rem;
-        border-radius: 10px;
-        text-decoration: none;
-        border: 1px solid #2a2a2a;
-        font-weight: 600;
-        margin-bottom: 1.5rem;
-      }
-
-      .stack-card img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        border-radius: 14px;
-      }
-
-      /* 6. Timeline Card */
-      .timeline-card {
-        background:
-          linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
-          url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80");
-        background-size: cover;
-        background-position: center;
-        border-radius: 24px;
-        padding: 3rem 2rem;
-        margin: 4rem 0;
-        border: 1px solid #2a2a2a;
-      }
-
-      .years {
-        display: flex;
+      .school-brand {
         justify-content: center;
-        align-items: center;
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
-        color: #777;
-      }
-
-      .years span.active {
-        color: #ffffff;
-        font-size: 1.6rem;
-        font-weight: bold;
-      }
-
-      .timeline-card h3 {
-        font-size: 2rem;
-        line-height: 1.2;
-        margin-bottom: 1rem;
-      }
-
-      /* 7. Impact Stats */
-      .stats-section {
-        text-align: center;
-        padding: 4rem 0;
-        display: flex;
-        flex-direction: column;
-        gap: 3rem;
-      }
-
-      .stat-item h2 {
-        font-size: 3.5rem;
-        font-weight: 800;
-        line-height: 1;
-      }
-
-      .stat-item p {
-        color: #999;
-        margin-top: 0.5rem;
-        font-size: 1.1rem;
-      }
-
-      /* 8. Latest News & Articles */
-      .news-section {
-        padding: 4rem 0;
-      }
-
-      .news-section h2 {
-        text-align: center;
-        font-size: 2.2rem;
-        margin-bottom: 2.5rem;
-      }
-
-      .news-card {
-        background-color: #141414;
-        border: 1px solid #222;
-        border-radius: 20px;
-        padding: 1.5rem;
-        margin-bottom: 2rem;
-      }
-
-      .news-card img {
         width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 14px;
-        margin-bottom: 1.2rem;
       }
 
-      .news-meta {
-        color: #888;
+      .school-name {
+        font-size: 1.2rem;
+      }
+
+      .card {
+        padding: 1.1rem;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .search-box select {
+        width: 100%;
+      }
+
+      .btn-row .btn,
+      .btn-row .btn-cancel {
+        width: 100%;
+        text-align: center;
+      }
+
+      .demo-photo-box {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .demo-photo-controls {
+        justify-content: center;
+      }
+
+      th, td {
+        padding: 0.55rem;
         font-size: 0.85rem;
-        margin-bottom: 0.6rem;
       }
-
-      .news-card h3 {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-      }
-
-      .view-blog {
-        color: #4ade80;
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      /* 9. Footer */
-      footer {
-        border-top: 1px solid #1f1f1f;
-        padding: 4rem 1.5rem 5rem;
-        background-color: #080808;
-      }
-
-      .footer-content {
-        max-width: 750px;
-        margin: 0 auto;
-      }
-
-      .mission-vision p {
-        color: #b0b0b0;
-        margin: 1.2rem 0;
-        font-size: 0.95rem;
-      }
-
-      .mission-vision strong {
-        color: #ffffff;
-      }
-
-      .newsletter {
-        margin: 2.5rem 0;
-      }
-
-      .newsletter h4 {
-        margin-bottom: 1rem;
-        font-size: 1.1rem;
-      }
-
-      .newsletter-form {
-        display: flex;
-        gap: 0.8rem;
-      }
-
-      .newsletter-form input {
-        flex: 1;
-        padding: 0.9rem 1rem;
-        background-color: #161616;
-        border: 1px solid #2a2a2a;
-        border-radius: 10px;
-        color: #fff;
-      }
-
-      .newsletter-form button {
-        padding: 0.9rem 1.5rem;
-        background-color: #333;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        font-weight: bold;
-      }
-
-      .footer-links {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid #1a1a1a;
-      }
-
-      .footer-links h4 {
-        margin-bottom: 1rem;
-        font-size: 1.1rem;
-      }
-
-      .footer-links ul {
-        list-style: none;
-      }
-
-      .footer-links li {
-        margin-bottom: 0.7rem;
-        color: #999;
-        font-size: 0.95rem;
-      }
-
-      .footer-links a {
-        color: #999;
-        text-decoration: none;
-      }
-
-      .contact-btn {
-        display: inline-block;
-        margin-top: 1rem;
-        background-color: #262626;
-        color: #fff;
-        padding: 0.8rem 1.5rem;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-      }
-
-      .back-to-top {
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background-color: #262626;
-        color: #fff;
-        width: 45px;
-        height: 45px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        border: 1px solid #444;
-        z-index: 999;
-      }
-
-      /* በስልክ ስክሪን ሲታይ እንዳይበላሽ የሚያስተካክል */
-      @media (max-width: 600px) {
-        header {
-          padding: 1rem 1.2rem;
-        }
-        .hero {
-          padding: 3rem 0 2rem;
-        }
-        .gallery img {
-          height: 240px;
-        }
-        .stack-card {
-          padding: 1.5rem;
-        }
-        .stack-card img {
-          height: 180px;
-        }
-        .newsletter-form {
-          flex-direction: column;
-        }
-        .footer-links {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body id="top">
-    <!-- Header -->
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
     <header>
-      <div class="logo-box">for loop</div>
-      <div class="menu-icon" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
+      <div class="header-left">
+        <h1>የተማሪዎች መመዝገቢያ ቅጽ</h1>
+        <p>አዲስ ተማሪዎችን ይመዝግቡ፣ የዴሞ ፎቶ ያያይዙ እና መረጃቸውን ያስተካክሉ</p>
+      </div>
+
+      <div class="school-brand">
+        <svg class="school-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Fiche Secondary School Logo">
+          <circle cx="60" cy="60" r="56" fill="#0b0f0c" stroke="#1db954" stroke-width="5"/>
+          <path d="M60 18 L94 34 L88 76 C84 92 72 102 60 106 C48 102 36 92 32 76 L26 34 Z" fill="#121814" stroke="#1db954" stroke-width="3.5"/>
+          <path d="M40 68 C48 64 56 66 60 72 C64 66 72 64 80 68 L80 48 C72 44 64 46 60 52 C56 46 48 44 40 48 Z" fill="#1db954"/>
+          <path d="M60 32 L78 40 L60 46 L42 40 Z" fill="#ffffff"/>
+          <text x="60" y="92" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold" font-family="Arial">FSS</text>
+        </svg>
+        <div>
+          <span class="school-name">Fiche Secondary School</span>
+          <span class="school-sub">Student Registration Portal</span>
+        </div>
       </div>
     </header>
 
-    <!-- በስልክ ሲነካ የሚከፈት ሜኑ -->
-    <nav class="mobile-nav" id="mobileNav">
-      <a href="#top" onclick="toggleMenu()">Home</a>
-      <a href="#training" onclick="toggleMenu()">Training</a>
-      <a href="#product" onclick="toggleMenu()">Product Development</a>
-      <a href="#consultancy" onclick="toggleMenu()">Consultancy</a>
-      <a href="#contact" onclick="toggleMenu()">Contact Us</a>
-    </nav>
-
-    <div class="container">
-      <!-- Hero Section -->
-      <section class="hero">
-        <h1>Democratizing Access to Technology</h1>
-        <p>
-          For Loop ICT Solutions develops practical, data-driven, and inclusive
-          software that connects learning, innovation, and AI to real outcomes.
-        </p>
-
-        <div class="card-menu">
-          <a href="#training" class="menu-item"><span>💻</span> Trainings</a>
-          <a href="#product" class="menu-item"
-            ><span>📦</span> Product Development</a
-          >
-          <a href="#consultancy" class="menu-item"
-            ><span>🤝</span> Consultancy</a
-          >
-        </div>
-      </section>
-
-      <!-- Photo Gallery -->
-      <section class="gallery">
-        <img
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
-          alt="Software Team"
-        />
-        <img
-          src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
-          alt="Tech Training"
-        />
-      </section>
-
-      <!-- What We Do -->
-      <section class="what-we-do">
-        <h2>What We Do</h2>
-        <p>
-          For Loop ICT Solutions develops practical, data-driven, and inclusive
-          technology that connects learning, innovation, and AI to real
-          outcomes. Our work spans software training, product development, and
-          ICT consultancy, helping organizations apply technology to solve
-          meaningful problems.
-        </p>
-      </section>
-
-      <!-- Stacking Service Cards -->
-      <section class="stack-wrapper">
-        <div id="training" class="stack-card">
-          <h3>Training</h3>
-          <p>
-            We believe in the power of coding and digital skills. Our training
-            programs combine practical design with hands-on software engineering
-            to prepare youth for today's tech-driven world.
-          </p>
-          <a href="#contact" class="btn-dark">Read more ↗</a>
-          <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
-            alt="Training"
-          />
-        </div>
-
-        <div id="product" class="stack-card">
-          <h3>Product Development</h3>
-          <p>
-            We focus on turning ideas into scalable software that works for
-            people. Our engineering team designs and builds custom web, mobile,
-            and AI-powered tools that address local business needs.
-          </p>
-          <a href="#contact" class="btn-dark">Read more ↗</a>
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
-            alt="Software Code"
-          />
-        </div>
-
-        <div id="consultancy" class="stack-card">
-          <h3>ICT Consultancy</h3>
-          <p>
-            We guide businesses and institutions through digital transformation,
-            cloud migration, and system architecture to improve efficiency and
-            deliver measurable impact.
-          </p>
-          <a href="#contact" class="btn-dark">Read more ↗</a>
-          <img
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
-            alt="Consultancy"
-          />
-        </div>
-      </section>
-
-      <!-- Timeline -->
-      <section class="timeline-card">
-        <div class="years">
-          <span>2024</span>
-          <span class="active">• 2025 •</span>
-          <span>2026</span>
-        </div>
-        <h3>Software & the AI Innovation Era</h3>
-        <p style="color: #ccc">
-          As modern AI and cloud technologies transformed global industries, For
-          Loop ICT Solutions deepened its focus on building local software
-          ecosystems and empowering young developers across Ethiopia.
-        </p>
-      </section>
-
-      <!-- Impact Stats -->
-      <section class="stats-section">
-        <div class="stat-item">
-          <h2>5+</h2>
-          <p>Years of software experience</p>
-        </div>
-        <div class="stat-item">
-          <h2>15+</h2>
-          <p>Enterprise systems deployed</p>
-        </div>
-        <div class="stat-item">
-          <h2>10K+</h2>
-          <p>Impacted students and businesses</p>
-        </div>
-      </section>
-
-      <!-- Latest News & Articles -->
-      <section class="news-section">
-        <h2>Latest news & article</h2>
-
-        <div class="news-card">
-          <img
-            src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80"
-            alt="News 1"
-          />
-          <div class="news-meta">
-            November 10, 2026 &nbsp;|&nbsp; 4 minutes read
-          </div>
-          <h3>For Loop Launches Next-Gen Cloud ERP for Local Businesses</h3>
-          <a href="#" class="view-blog">View Blog ↗</a>
-        </div>
-
-        <div class="news-card">
-          <img
-            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
-            alt="News 2"
-          />
-          <div class="news-meta">
-            October 22, 2026 &nbsp;|&nbsp; 6 minutes read
-          </div>
-          <h3>Empowering Youth Through Full-Stack Web Development Bootcamps</h3>
-          <a href="#" class="view-blog">View Blog ↗</a>
-        </div>
-      </section>
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="num" id="total-count">0</div>
+        <div class="lbl">ጠቅላላ ተማሪዎች</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="male-count">0</div>
+        <div class="lbl">ወንድ</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="female-count">0</div>
+        <div class="lbl">ሴት</div>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer id="contact">
-      <div class="footer-content">
-        <div
-          class="logo-box"
-          style="display: inline-block; margin-bottom: 1.5rem"
-        >
-          for loop
-        </div>
-
-        <div class="mission-vision">
-          <p>
-            <strong>Mission -</strong> To democratize access to software
-            technology and practical coding education through training,
-            consultancy, and innovative digital products.
-          </p>
-          <p>
-            <strong>Vision -</strong> A connected future where locally built
-            software solves real-world problems and drives sustainable growth.
-          </p>
-        </div>
-
-        <div class="newsletter">
-          <h4>Subscribe to our newsletter</h4>
-          <form class="newsletter-form">
-            <input type="email" placeholder="Enter your email" required />
-            <button type="submit">Subscribe</button>
-          </form>
-        </div>
-
-        <div class="footer-links">
-          <div>
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="#top">Home</a></li>
-              <li><a href="#training">Training</a></li>
-              <li><a href="#product">Products</a></li>
-              <li><a href="#consultancy">Consultancy</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Address</h4>
-            <ul>
-              <li>
-                📍 shola cit square floor 11 numer 1107, Addis Ababa, Ethiopia
-              </li>
-              <li>📞 +251-947-552-694</li>
-              <li>✉️ info@forloopict.et</li>
-            </ul>
-            <a href="mailto:info@forloopict.et" class="contact-btn"
-              >Contact Us</a
-            >
-          </div>
-        </div>
+    <div class="card">
+      <div class="card-header">
+        <h2 id="form-title">የምዝገባ መረጃ</h2>
       </div>
-    </footer>
+      <form id="registration-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">ሙሉ ስም</label>
+            <input type="text" id="fullName" placeholder="ምሳሌ፡ አበበ ከበደ" required />
+          </div>
 
-    <!-- ወደ ላይ መመለሻ ቁልፍ -->
-    <a href="#top" class="back-to-top">^</a>
+          <div class="form-group">
+            <label for="age">እድሜ</label>
+            <input type="number" id="age" min="5" max="30" placeholder="ምሳሌ፡ 16" required />
+          </div>
 
-    <script>
-      function toggleMenu() {
-        document.getElementById("mobileNav").classList.toggle("active");
+          <div class="form-group">
+            <label for="gender">ጾታ</label>
+            <select id="gender" required>
+              <option value="">ይምረጡ...</option>
+              <option value="ወንድ">ወንድ</option>
+              <option value="ሴት">ሴት</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="grade">ክፍል</label>
+            <select id="grade" required>
+              <option value="">ይምረጡ...</option>
+              <option value="9ኛ ክፍል">9ኛ ክፍል</option>
+              <option value="10ኛ ክፍል">10ኛ ክፍል</option>
+              <option value="11ኛ ክፍል">11ኛ ክፍል</option>
+              <option value="12ኛ ክፍል">12ኛ ክፍል</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">ስልክ ቁጥር</label>
+            <input type="tel" id="phone" placeholder="09xxxxxxxx" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">ኢሜይል (አማራጭ)</label>
+            <input type="email" id="email" placeholder="example@gmail.com" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn" id="submit-btn">ተማሪ መዝግብ</button>
+          <button type="button" class="btn-cancel" id="cancel-edit-btn">ሰርዝ (Cancel)</button>
+        </div>
+
+        <div class="demo-photo-box" id="demo-photo-box">
+          <div class="demo-photo-info">
+            <h3>የዴሞ ተማሪ ፎቶ (Demo Photo)</h3>
+            <p>ከኮምፒውተር/ስልክ ፎቶ ይምረጡ ወይም ለሙከራ የዴሞ ፎቶ ይጠቀሙ።</p>
+            <div class="demo-photo-controls">
+              <input type="file" id="photoInput" accept="image/*" />
+              <button type="button" class="btn-outline" id="useDemoPhotoBtn">Demo ፎቶ አስገባ</button>
+              <button type="button" class="btn-outline" id="clearPhotoBtn">ፎቶ አጽዳ</button>
+            </div>
+          </div>
+
+          <div class="photo-preview-wrap">
+            <img id="photoPreview" alt="Demo Student Preview" />
+            <span id="photoPlaceholder" class="photo-placeholder">ፎቶ የለም</span>
+          </div>
+        </div>
+
+        <p id="status-msg"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>የተመዘገቡ ተማሪዎች ዝርዝር</h2>
+        <button type="button" class="btn-clear-all" id="clearAllBtn">ሁሉንም ሰርዝ</button>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="በስም ወይም በክፍል ፈልግ..."
+        />
+        <select id="gradeFilter">
+          <option value="">ሁሉም ክፍሎች</option>
+          <option value="9ኛ ክፍል">9ኛ ክፍል</option>
+          <option value="10ኛ ክፍል">10ኛ ክፍል</option>
+          <option value="11ኛ ክፍል">11ኛ ክፍል</option>
+          <option value="12ኛ ክፍል">12ኛ ክፍል</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ፎቶ</th>
+              <th>ሙሉ ስም</th>
+              <th>እድሜ</th>
+              <th>ጾታ</th>
+              <th>ክፍል</th>
+              <th>ስልክ</th>
+              <th>እርምጃ</th>
+            </tr>
+          </thead>
+          <tbody id="student-list"></tbody>
+        </table>
+        <p id="empty-msg" class="empty-msg">እስካሁን የተመዘገበ ተማሪ የለም።</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "schoolStudents";
+    const form = document.getElementById("registration-form");
+    const formTitle = document.getElementById("form-title");
+    const submitBtn = document.getElementById("submit-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const studentList = document.getElementById("student-list");
+    const statusMsg = document.getElementById("status-msg");
+    const emptyMsg = document.getElementById("empty-msg");
+    const searchInput = document.getElementById("searchInput");
+    const gradeFilter = document.getElementById("gradeFilter");
+
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const photoPlaceholder = document.getElementById("photoPlaceholder");
+    const useDemoPhotoBtn = document.getElementById("useDemoPhotoBtn");
+    const clearPhotoBtn = document.getElementById("clearPhotoBtn");
+
+    const totalCount = document.getElementById("total-count");
+    const maleCount = document.getElementById("male-count");
+    const femaleCount = document.getElementById("female-count");
+
+    let students = [];
+    let editIndex = null;
+    let currentPhotoData = "";
+
+    try {
+      students = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (err) {
+      students = [];
+    }
+
+    const DEMO_PHOTO_SVG =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+          <rect width="160" height="160" fill="#16241b"/>
+          <circle cx="80" cy="62" r="28" fill="#1db954"/>
+          <path d="M32 142c6-26 26-40 48-40s42 14 48 40" fill="#1db954"/>
+          <text x="80" y="155" text-anchor="middle" fill="#ffffff" font-size="13" font-family="Arial">DEMO</text>
+        </svg>
+      `);
+
+    function setPhotoPreview(dataUrl) {
+      currentPhotoData = dataUrl || "";
+      if (currentPhotoData) {
+        photoPreview.src = currentPhotoData;
+        photoPreview.style.display = "block";
+        photoPlaceholder.style.display = "none";
+      } else {
+        photoPreview.src = "";
+        photoPreview.style.display = "none";
+        photoPlaceholder.style.display = "block";
       }
-    </script>
-  </body>
+    }
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setPhotoPreview(e.target.result);
+        statusMsg.textContent = "የተማሪው ፎቶ ተመርጧል።";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    useDemoPhotoBtn.addEventListener("click", () => {
+      photoInput.value = "";
+      setPhotoPreview(DEMO_PHOTO_SVG);
+      statusMsg.textContent = "የዴሞ ፎቶ ተያይዟል።";
+    });
+
+    clearPhotoBtn.addEventListener("click", () => {
+      photoInput.value = "";
+      setPhotoPreview("");
+      statusMsg.textContent = "ፎቶው ተጸድቷል።";
+    });
+
+    function saveStudents() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+    }
+
+    function updateStats() {
+      totalCount.textContent = students.length;
+      maleCount.textContent = students.filter((s) => s.gender === "ወንድ").length;
+      femaleCount.textContent = students.filter((s) => s.gender === "ሴት").length;
+    }
+
+    function resetEditMode() {
+      editIndex = null;
+      formTitle.textContent = "የምዝገባ መረጃ";
+      submitBtn.textContent = "ተማሪ መዝግብ";
+      cancelEditBtn.style.display = "none";
+      form.reset();
+      setPhotoPreview("");
+    }
+
+    function renderStudents() {
+      updateStats();
+
+      const searchText = searchInput.value.trim().toLowerCase();
+      const selectedGrade = gradeFilter.value;
+
+      studentList.innerHTML = "";
+
+      const filteredStudents = students
+        .map((student, originalIndex) => ({ ...student, originalIndex }))
+        .filter((student) => {
+          const matchesText =
+            student.fullName.toLowerCase().includes(searchText) ||
+            student.grade.toLowerCase().includes(searchText);
+          const matchesGrade =
+            selectedGrade === "" || student.grade === selectedGrade;
+          return matchesText && matchesGrade;
+        });
+
+      if (filteredStudents.length === 0) {
+        emptyMsg.style.display = "block";
+        emptyMsg.textContent =
+          students.length === 0
+            ? "እስካሁን የተመዘገበ ተማሪ የለም።"
+            : "ከፍለጋዎ ጋር የሚመሳሰል ተማሪ አልተገኘም።";
+        return;
+      }
+
+      emptyMsg.style.display = "none";
+
+      filteredStudents.forEach((student, displayIndex) => {
+        const photoSrc = student.photo || DEMO_PHOTO_SVG;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${displayIndex + 1}</td>
+          <td><img class="student-avatar" src="${photoSrc}" alt="${student.fullName}" /></td>
+          <td>${student.fullName}</td>
+          <td>${student.age}</td>
+          <td>${student.gender}</td>
+          <td>${student.grade}</td>
+          <td>${student.phone}</td>
+          <td class="actions">
+            <button type="button" class="edit-btn" onclick="editStudent(${student.originalIndex})">አስተካክል</button>
+            <button type="button" class="delete-btn" onclick="deleteStudent(${student.originalIndex})">ሰርዝ</button>
+          </td>
+        `;
+        studentList.appendChild(row);
+      });
+    }
+
+    function editStudent(index) {
+      const student = students[index];
+      editIndex = index;
+
+      document.getElementById("fullName").value = student.fullName;
+      document.getElementById("age").value = student.age;
+      document.getElementById("gender").value = student.gender;
+      document.getElementById("grade").value = student.grade;
+      document.getElementById("phone").value = student.phone;
+      document.getElementById("email").value = student.email || "";
+      photoInput.value = "";
+      setPhotoPreview(student.photo || "");
+
+      formTitle.textContent = `የ${student.fullName} መረጃ ማስተካከያ`;
+      submitBtn.textContent = "ለውጡን አስቀምጥ";
+      cancelEditBtn.style.display = "inline-block";
+      statusMsg.textContent = "";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteStudent(index) {
+      const name = students[index].fullName;
+      if (!confirm(`${name}ን ከዝርዝሩ መሰረዝ ትፈልጋለህ?`)) return;
+
+      students.splice(index, 1);
+      if (editIndex === index) {
+        resetEditMode();
+      }
+      saveStudents();
+      renderStudents();
+      statusMsg.textContent = `${name} ከዝርዝሩ ተሰርዟል።`;
+    }
+
+    clearAllBtn.addEventListener("click", () => {
+      if (students.length === 0) {
+        statusMsg.textContent = "የሚሰረዝ የተመዘገበ ተማሪ የለም።";
+        return;
+      }
+
+      if (!confirm("ሁሉንም የተመዘገቡ ተማሪዎች እና የማህደር መረጃ መሰረዝ ትፈልጋለህ?")) {
+        return;
+      }
+
+      students = [];
+      localStorage.removeItem(STORAGE_KEY);
+      resetEditMode();
+      renderStudents();
+      statusMsg.textContent = "ሁሉም የተመዘገቡ ተማሪዎች ተሰርዘዋል።";
+    });
+
+    cancelEditBtn.addEventListener("click", () => {
+      resetEditMode();
+      statusMsg.textContent = "ማስተካከያው ተሰርዟል።";
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      try {
+        const studentData = {
+          fullName: document.getElementById("fullName").value.trim(),
+          age: document.getElementById("age").value.trim(),
+          gender: document.getElementById("gender").value,
+          grade: document.getElementById("grade").value,
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          photo: currentPhotoData || DEMO_PHOTO_SVG
+        };
+
+        if (editIndex !== null) {
+          students[editIndex] = studentData;
+          statusMsg.textContent = `የ${studentData.fullName} መረጃ እና ፎቶ በተሳካ ሁኔታ ተስተካክሏል!`;
+          resetEditMode();
+        } else {
+          students.push(studentData);
+          statusMsg.textContent = `${studentData.fullName} ከፎቶው ጋር በተሳካ ሁኔታ ተመዝግቧል!`;
+          form.reset();
+          setPhotoPreview("");
+        }
+
+        saveStudents();
+        renderStudents();
+      } catch (err) {
+        statusMsg.textContent = "ማስቀመጥ አልተቻለም፦ " + err.message;
+      }
+    });
+
+    searchInput.addEventListener("input", renderStudents);
+    gradeFilter.addEventListener("change", renderStudents);
+
+    renderStudents();
+  </script>
+</body>
 </html>
