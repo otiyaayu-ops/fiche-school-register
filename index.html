@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Loop ICT Solutions</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #0b0b0b;
+        color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* 1. Sticky Header */
+      header {
+        position: sticky;
+        top: 0;
+        background-color: rgba(11, 11, 11, 0.92);
+        backdrop-filter: blur(12px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 2rem;
+        border-bottom: 1px solid #1a1a1a;
+        z-index: 1000;
+      }
+
+      .logo-box {
+        border: 2px solid #ffffff;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .menu-icon {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .menu-icon span {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background-color: #ffffff;
+      }
+
+      /* ሜኑ ሲነካ የሚከፈት ሳጥን */
+      .mobile-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #121212;
+        border-bottom: 1px solid #262626;
+        display: none;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        z-index: 999;
+      }
+
+      .mobile-nav.active {
+        display: flex;
+      }
+
+      .mobile-nav a {
+        color: #ffffff;
+        text-decoration: none;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #1f1f1f;
+        font-size: 1.1rem;
+      }
+
+      .mobile-nav a:last-child {
+        border-bottom: none;
+      }
+
+      .container {
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* 2. Hero Section */
+      .hero {
+        text-align: center;
+        padding: 5rem 0 3rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero p {
+        color: #b0b0b0;
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+      }
+
+      .card-menu {
+        border: 1px solid #262626;
+        border-radius: 16px;
+        background-color: #121212;
+        overflow: hidden;
+        text-align: left;
+      }
+
+      .menu-item {
+        padding: 1.25rem 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.15rem;
+        color: #ffffff;
+        border-bottom: 1px solid #1f1f1f;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .menu-item:last-child {
+        border-bottom: none;
+      }
+      .menu-item:hover {
+        background-color: #1c1c1c;
+      }
+
+      /* 3. Photo Gallery Section */
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin: 3rem 0;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 1px solid #222;
+      }
+
+      /* 4. What We Do Section */
+      .what-we-do {
+        text-align: center;
+        padding: 4rem 0;
+      }
+
+      .what-we-do h2 {
+        font-size: 2.3rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .what-we-do p {
+        color: #b0b0b0;
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      /* 5. Stacking Service Cards */
+      .stack-wrapper {
+        position: relative;
+        padding: 2rem 0;
+      }
+
+      .stack-card {
+        position: sticky;
+        top: 90px;
+        background-color: #141414;
+        border: 1px solid #2a2a2a;
+        border-radius: 24px;
+        padding: 2.2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+      }
+
+      .stack-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .stack-card p {
+        color: #b0b0b0;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-dark {
+        display: inline-block;
+        background-color: #0b0b0b;
+        color: #ffffff;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        text-decoration: none;
+        border: 1px solid #2a2a2a;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .stack-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+
+      /* 6. Timeline Card */
+      .timeline-card {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)),
+          url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80");
+        background-size: cover;
+        background-position: center;
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        margin: 4rem 0;
+        border: 1px solid #2a2a2a;
+      }
+
+      .years {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        color: #777;
+      }
+
+      .years span.active {
+        color: #ffffff;
+        font-size: 1.6rem;
+        font-weight: bold;
+      }
+
+      .timeline-card h3 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      /* 7. Impact Stats */
+      .stats-section {
+        text-align: center;
+        padding: 4rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .stat-item h2 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .stat-item p {
+        color: #999;
+        margin-top: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      /* 8. Latest News & Articles */
+      .news-section {
+        padding: 4rem 0;
+      }
+
+      .news-section h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .news-card {
+        background-color: #141414;
+        border: 1px solid #222;
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .news-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 14px;
+        margin-bottom: 1.2rem;
+      }
+
+      .news-meta {
+        color: #888;
+        font-size: 0.85rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .news-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .view-blog {
+        color: #4ade80;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* 9. Footer */
+      footer {
+        border-top: 1px solid #1f1f1f;
+        padding: 4rem 1.5rem 5rem;
+        background-color: #080808;
+      }
+
+      .footer-content {
+        max-width: 750px;
+        margin: 0 auto;
+      }
+
+      .mission-vision p {
+        color: #b0b0b0;
+        margin: 1.2rem 0;
+        font-size: 0.95rem;
+      }
+
+      .mission-vision strong {
+        color: #ffffff;
+      }
+
+      .newsletter {
+        margin: 2.5rem 0;
+      }
+
+      .newsletter h4 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 0.9rem 1rem;
+        background-color: #161616;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+        color: #fff;
+      }
+
+      .newsletter-form button {
+        padding: 0.9rem 1.5rem;
+        background-color: #333;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #1a1a1a;
+      }
+
+      .footer-links h4 {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.7rem;
+        color: #999;
+        font-size: 0.95rem;
+      }
+
+      .footer-links a {
+        color: #999;
+        text-decoration: none;
+      }
+
+      .contact-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        background-color: #262626;
+        color: #fff;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .back-to-top {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #262626;
+        color: #fff;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: 1px solid #444;
+        z-index: 999;
+      }
+
+      /* በስልክ ስክሪን ሲታይ እንዳይበላሽ የሚያስተካክል */
+      @media (max-width: 600px) {
+        header {
+          padding: 1rem 1.2rem;
+        }
+        .hero {
+          padding: 3rem 0 2rem;
+        }
+        .gallery img {
+          height: 240px;
+        }
+        .stack-card {
+          padding: 1.5rem;
+        }
+        .stack-card img {
+          height: 180px;
+        }
+        .newsletter-form {
+          flex-direction: column;
+        }
+        .footer-links {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <!-- Header -->
+    <header>
+      <div class="logo-box">for loop</div>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- በስልክ ሲነካ የሚከፈት ሜኑ -->
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#top" onclick="toggleMenu()">Home</a>
+      <a href="#training" onclick="toggleMenu()">Training</a>
+      <a href="#product" onclick="toggleMenu()">Product Development</a>
+      <a href="#consultancy" onclick="toggleMenu()">Consultancy</a>
+      <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+    </nav>
+
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1>Democratizing Access to Technology</h1>
+        <p>
+          For Loop ICT Solutions develops practical, data-driven, and inclusive
+          software that connects learning, innovation, and AI to real outcomes.
+        </p>
+
+        <div class="card-menu">
+          <a href="#training" class="menu-item"><span>💻</span> Trainings</a>
+          <a href="#product" class="menu-item"
+            ><span>📦</span> Product Development</a
+          >
+          <a href="#consultancy" class="menu-item"
+            ><span>🤝</span> Consultancy</a
+          >
+        </div>
+      </section>
+
+      <!-- Photo Gallery -->
+      <section class="gallery">
+        <img
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+          alt="Software Team"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+          alt="Tech Training"
+        />
+      </section>
+
+      <!-- What We Do -->
+      <section class="what-we-do">
+        <h2>What We Do</h2>
+        <p>
+          For Loop ICT Solutions develops practical, data-driven, and inclusive
+          technology that connects learning, innovation, and AI to real
+          outcomes. Our work spans software training, product development, and
+          ICT consultancy, helping organizations apply technology to solve
+          meaningful problems.
+        </p>
+      </section>
+
+      <!-- Stacking Service Cards -->
+      <section class="stack-wrapper">
+        <div id="training" class="stack-card">
+          <h3>Training</h3>
+          <p>
+            We believe in the power of coding and digital skills. Our training
+            programs combine practical design with hands-on software engineering
+            to prepare youth for today's tech-driven world.
+          </p>
+          <a href="#contact" class="btn-dark">Read more ↗</a>
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+            alt="Training"
+          />
+        </div>
+
+        <div id="product" class="stack-card">
+          <h3>Product Development</h3>
+          <p>
+            We focus on turning ideas into scalable software that works for
+            people. Our engineering team designs and builds custom web, mobile,
+            and AI-powered tools that address local business needs.
+          </p>
+          <a href="#contact" class="btn-dark">Read more ↗</a>
+          <img
+            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+            alt="Software Code"
+          />
+        </div>
+
+        <div id="consultancy" class="stack-card">
+          <h3>ICT Consultancy</h3>
+          <p>
+            We guide businesses and institutions through digital transformation,
+            cloud migration, and system architecture to improve efficiency and
+            deliver measurable impact.
+          </p>
+          <a href="#contact" class="btn-dark">Read more ↗</a>
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+            alt="Consultancy"
+          />
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="timeline-card">
+        <div class="years">
+          <span>2024</span>
+          <span class="active">• 2025 •</span>
+          <span>2026</span>
+        </div>
+        <h3>Software & the AI Innovation Era</h3>
+        <p style="color: #ccc">
+          As modern AI and cloud technologies transformed global industries, For
+          Loop ICT Solutions deepened its focus on building local software
+          ecosystems and empowering young developers across Ethiopia.
+        </p>
+      </section>
+
+      <!-- Impact Stats -->
+      <section class="stats-section">
+        <div class="stat-item">
+          <h2>5+</h2>
+          <p>Years of software experience</p>
+        </div>
+        <div class="stat-item">
+          <h2>15+</h2>
+          <p>Enterprise systems deployed</p>
+        </div>
+        <div class="stat-item">
+          <h2>10K+</h2>
+          <p>Impacted students and businesses</p>
+        </div>
+      </section>
+
+      <!-- Latest News & Articles -->
+      <section class="news-section">
+        <h2>Latest news & article</h2>
+
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80"
+            alt="News 1"
+          />
+          <div class="news-meta">
+            November 10, 2026 &nbsp;|&nbsp; 4 minutes read
+          </div>
+          <h3>For Loop Launches Next-Gen Cloud ERP for Local Businesses</h3>
+          <a href="#" class="view-blog">View Blog ↗</a>
+        </div>
+
+        <div class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+            alt="News 2"
+          />
+          <div class="news-meta">
+            October 22, 2026 &nbsp;|&nbsp; 6 minutes read
+          </div>
+          <h3>Empowering Youth Through Full-Stack Web Development Bootcamps</h3>
+          <a href="#" class="view-blog">View Blog ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="footer-content">
+        <div
+          class="logo-box"
+          style="display: inline-block; margin-bottom: 1.5rem"
+        >
+          for loop
+        </div>
+
+        <div class="mission-vision">
+          <p>
+            <strong>Mission -</strong> To democratize access to software
+            technology and practical coding education through training,
+            consultancy, and innovative digital products.
+          </p>
+          <p>
+            <strong>Vision -</strong> A connected future where locally built
+            software solves real-world problems and drives sustainable growth.
+          </p>
+        </div>
+
+        <div class="newsletter">
+          <h4>Subscribe to our newsletter</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#training">Training</a></li>
+              <li><a href="#product">Products</a></li>
+              <li><a href="#consultancy">Consultancy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Address</h4>
+            <ul>
+              <li>
+                📍 shola cit square floor 11 numer 1107, Addis Ababa, Ethiopia
+              </li>
+              <li>📞 +251-947-552-694</li>
+              <li>✉️ info@forloopict.et</li>
+            </ul>
+            <a href="mailto:info@forloopict.et" class="contact-btn"
+              >Contact Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ወደ ላይ መመለሻ ቁልፍ -->
+    <a href="#top" class="back-to-top">^</a>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileNav").classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>
